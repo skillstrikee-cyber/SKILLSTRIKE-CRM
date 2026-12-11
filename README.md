@@ -84,6 +84,13 @@ Duplicate phone numbers or email addresses are skipped during import; project
 admins can review flagged duplicates and remove the later records while
 keeping the earliest lead.
 
+## Static preview
+
+The GitHub Actions workflow builds the uploaded CRM interface and deploys it to
+GitHub Pages on pushes to `main`. This is a frontend-only preview: the repository
+does not include the API server or database, so CRM data, invitations, email,
+and Meta lead integrations are not backed by a server in this deployment.
+
 ## Hosting configuration
 
 Configure these as environment variables in the hosting provider (do not put

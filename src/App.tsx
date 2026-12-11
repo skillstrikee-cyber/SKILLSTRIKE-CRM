@@ -4132,6 +4132,8 @@ const LeadReassignModal: React.FC<{
               {team.map((member) => {
                 const count = leads.filter((l) => l.assignedToId === member.id).length;
                 const isSelected = selectedEmpId === member.id;
+                const role = member.memberships.find((membership) => membership.projectId === lead.projectId)?.role
+                  || 'Sales Executive';
                 return (
                   <div
                     key={member.id}
@@ -4144,7 +4146,7 @@ const LeadReassignModal: React.FC<{
                   >
                     <div>
                       <div className="font-medium text-white">{member.name}</div>
-                      <div className="text-[11px] text-[#94A3B8]">{member.role} · Active Load: {count} leads</div>
+                      <div className="text-[11px] text-[#94A3B8]">{role} · Active Load: {count} leads</div>
                     </div>
                     <AvailabilityBadge status={member.availability} />
                   </div>
